@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Django CRUD XML API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "itemId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/xml" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<item>\n  <name>Test Item</name>\n  <description>Created via Postman</description>\n  <quantity>5</quantity>\n</item>"
+        },
+        "url": "{{baseUrl}}/items/create/"
+      }
+    },
+    {
+      "name": "List Items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/"
+      }
+    },
+    {
+      "name": "Get Item by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/{{itemId}}/"
+      }
+    },
+    {
+      "name": "Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/xml" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<item>\n  <name>Updated Name</name>\n  <description>Updated description</description>\n  <quantity>20</quantity>\n</item>"
+        },
+        "url": "{{baseUrl}}/items/{{itemId}}/update/"
+      }
+    },
+    {
+      "name": "Delete Item",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/items/{{itemId}}/delete/"
+      }
+    },
+    {
+      "name": "Error: Get Non-existent Item (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/99999/"
+      }
+    },
+    {
+      "name": "Error: Create with Empty Name (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/xml" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<item>\n  <description>No name provided</description>\n  <quantity>0</quantity>\n</item>"
+        },
+        "url": "{{baseUrl}}/items/create/"
+      }
+    }
+  ]
+}
